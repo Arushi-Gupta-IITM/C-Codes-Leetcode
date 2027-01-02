@@ -6,15 +6,15 @@ public:
 
         if(canBuy == 1) {
             // buy today
-            int ans1 = maxProfitUtil(prices, fee, dp, i+1, false) - fee - prices[i];
+            int ans1 = maxProfitUtil(prices, fee, dp, i+1, 0) - fee - prices[i];
             // do not buy today
-            int ans2 = maxProfitUtil(prices, fee, dp, i+1, true);
+            int ans2 = maxProfitUtil(prices, fee, dp, i+1, 1);
             dp[i][canBuy] = max(ans1, ans2);
         } else {
             // sell today
-            int ans3 = maxProfitUtil(prices, fee, dp, i+1, true) + prices[i];
+            int ans3 = maxProfitUtil(prices, fee, dp, i+1, 1) + prices[i];
             // do not sell today
-            int ans4 = maxProfitUtil(prices, fee, dp, i+1, false);
+            int ans4 = maxProfitUtil(prices, fee, dp, i+1, 0);
             dp[i][canBuy] = max(ans3, ans4);
         }
         return dp[i][canBuy];
